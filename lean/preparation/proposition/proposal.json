@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The grid has vertex set $\\{0,\\ldots,r-1\\}^2$. Two vertices are adjacent when they agree in one coordinate and differ by $1$ in the other.",
+      "id": "grid",
+      "lean_fragment": "(pathGraph r).boxProd (pathGraph r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A host uses a finite additive abelian group $A$ and a connection set $S\\subseteq A$ with $S=-S$ and $0\\notin S$.",
+      "id": "finite-abelian-host",
+      "lean_fragment": "∀ (A : Type) [AddCommGroup A] [Finite A]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a connection set $S\\subseteq A$ with $S=-S$ and $0\\notin S$",
+      "id": "connection-set",
+      "lean_fragment": "∃ S : Set A, 0 ∉ S ∧ (∀ s ∈ S, -s ∈ S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Distinct elements $x,y$ are adjacent in $\\operatorname{Cay}(A,S)$ exactly when $x-y\\in S$.",
+      "id": "cayley-adjacency",
+      "lean_fragment": "addCayley S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An induced embedding is an injection that preserves and reflects adjacency.",
+      "id": "induced-embedding",
+      "lean_fragment": "Nonempty ((pathGraph r).boxProd (pathGraph r) ↪g addCayley S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $r\\ge 3$?",
+      "id": "side-range",
+      "lean_fragment": "∀ r : ℕ, 3 ≤ r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the minimum order of a finite abelian group whose Cayley graph contains $P_r\\mathbin{\\square}P_r$ as an induced subgraph equal to $r(r+2)$ for every integer $r\\ge 3$?",
+      "id": "attainment",
+      "lean_fragment": "(∃ (A : Type) (group : AddCommGroup A) (_ : Finite A),\n      @squareGridHasCayleyEmbedding r A group ∧ Nat.card A = r * (r + 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the minimum order of a finite abelian group whose Cayley graph contains $P_r\\mathbin{\\square}P_r$ as an induced subgraph equal to $r(r+2)$ for every integer $r\\ge 3$?",
+      "id": "minimality",
+      "lean_fragment": "(∀ (A : Type) [AddCommGroup A] [Finite A],\n      squareGridHasCayleyEmbedding r A → r * (r + 2) ≤ Nat.card A)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b1d069c225b261a08ccf2b3d226ab5bf3a4eeb54",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether the least order of a finite abelian Cayley host containing the square grid as an induced subgraph is r(r+2) for every r ≥ 3.",
+      "credit": "Rigobert Fokam Souop and Laurent Bitjoka posed Problem 6 in arXiv:2611.38607v1. They constructed the cyclic witness and reported the values at sides three and four. The pinned TrureTuring theorem gives the universal lower bound and formalizes the cyclic witness.",
+      "motivation": "An r by r square grid has r² vertices. Proposition 4.4 realizes it with 2r additional vertices in a cyclic host. Problem 6 asks whether those additional vertices are necessary.",
+      "statement": "Let $P_r$ be the path on $r$ vertices and let $P_r\\mathbin{\\square}P_r$ be its Cartesian square. Is the minimum order of a finite abelian group whose Cayley graph contains $P_r\\mathbin{\\square}P_r$ as an induced subgraph equal to $r(r+2)$ for every integer $r\\ge 3$?",
+      "title": "Fokam Souop and Bitjoka’s Problem 6 on Minimum Abelian Cayley Hosts of Square Grids"
+    },
+    "zh": {
+      "contribution": "对每个 r ≥ 3，询问以该方格图为诱导子图的有限阿贝尔凯莱宿主的最小群阶是否等于 r(r+2)。",
+      "credit": "Rigobert Fokam Souop 与 Laurent Bitjoka 提出问题 6，给出循环群构造并报告边长三和四的精确值。固定的 TrureTuring 定理形式化该构造，并给出任意有限阿贝尔宿主的下界。",
+      "motivation": "边长为 r 的方格图有 r² 个顶点。论文命题 4.4 构造了只多出 2r 个顶点的循环宿主，问题 6 询问这个群阶是否最小。",
+      "statement": "设 $P_r$ 是有 $r$ 个顶点的路径图，$P_r\\mathbin{\\square}P_r$ 是它的笛卡尔平方。在所有凯莱图含有 $P_r\\mathbin{\\square}P_r$ 作为诱导子图的有限阿贝尔群中，对每个整数 $r\\ge 3$，最小群阶是否都等于 $r(r+2)$？",
+      "title": "Fokam Souop 与 Bitjoka 的问题 6：方格图的最小阿贝尔凯莱宿主"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-112512-82B6-FokamSouopBitjokaSquareGridCayleyHost",
+  "review_scope": {
+    "boundary_cases": "The target includes the r = 3 and r = 4 cases with respective minima 15 and 24. The general claim includes all sides r ≥ 5 and permits disconnected hosts.",
+    "correspondence": {
+      "conclusion": "The minimum host order is r(r+2) for each side r ≥ 3. There is a host of that order and every host has order at least that value.",
+      "correspondence": "The grid uses consecutive Fin r vertices in each coordinate. A relation embedding implements inducedness. The two conjuncts implement exact attainment and the lower bound with the same admissibility predicate.",
+      "definitions": "Use the Cartesian square of the r-vertex path, finite additive abelian Cayley graphs, and induced graph embeddings as in Definition 1.1 and Section 2.",
+      "hypotheses": "For every integer r ≥ 3, a host has finite abelian carrier A and a symmetric connection set S avoiding zero. An induced embedding of the grid must exist.",
+      "reviewer": "site-review-Cw2kkGP8UHKlCBdeKRMmfopindTqeCmzkuzWdeWl3Zw",
+      "scope": "This is all of Section 9, Problem 6 of the cited preprint. Its authors construct the upper bound and report r = 3 and r = 4. TrureTuring's pinned result also proves the general lower bound.",
+      "source_statement": "Fokam Souop and Bitjoka, arXiv:2611.38607v1, Section 9, Problem 6, printed and PDF page 16. https://arxiv.org/pdf/2611.38607v1#page=16"
+    },
+    "dependencies": "The frozen target uses the Mathlib simple graph modules Cayley, Hasse and Prod, along with Cardinal.Finite. The paper defines the minimum in Definition 1.1 and fixes host conventions in Section 2.",
+    "domains": "The side is a natural number at least three. The grid is on Fin r × Fin r. Host carriers carry an additive commutative group structure and are finite, with all allowed subsets of the carrier available as connection sets.",
+    "nonvacuity": "Proposition 4.4 supplies the cyclic group of order r(r+2) and signed steps ±1 and ±(r+1) at each admissible side. Its induced embedding witnesses that the family of hosts is nonempty.",
+    "preparer": "site-publication-b1d069c225b261a08ccf2b3d226ab5bf3a4eeb54",
+    "reviewer": "site-review-Cw2kkGP8UHKlCBdeKRMmfopindTqeCmzkuzWdeWl3Zw",
+    "source_sha256": "ccb2f0f1ec8b774221e1e561ff82741964885fd5640af41c5c26a6c980415f9a",
+    "target_digest": "561e9e9218591abda7872ed1c062427e49d7462d1a5a07ff14f0c00863cbcca0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rigobert Fokam Souop",
+      "Laurent Bitjoka"
+    ],
+    "locator": "arXiv:2611.38607v1, §9, Problem 6, printed and PDF p. 16. Definition 1.1 on p. 1 and the Cayley graph conventions in §2 on p. 3 specify the minimum.",
+    "path": "README.md",
+    "prior_credit": "Fokam Souop and Bitjoka give the cyclic host of order r(r+2) in Proposition 4.4 and report the exact values at sides 3 and 4 on p. 7. TrureTuring’s result establishes the lower bound for every finite abelian host for all r ≥ 3, completing the range left open in Problem 6.",
+    "revision": "b1d069c225b261a08ccf2b3d226ab5bf3a4eeb54",
+    "sha256": "ccb2f0f1ec8b774221e1e561ff82741964885fd5640af41c5c26a6c980415f9a"
+  },
+  "source_digest": "ccb2f0f1ec8b774221e1e561ff82741964885fd5640af41c5c26a6c980415f9a",
+  "sources": {
+    "README.md": {
+      "sha256": "ccb2f0f1ec8b774221e1e561ff82741964885fd5640af41c5c26a6c980415f9a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Cayley\nimport Mathlib.Combinatorics.SimpleGraph.Hasse\nimport Mathlib.Combinatorics.SimpleGraph.Prod\nimport Mathlib.SetTheory.Cardinal.Finite\n\nopen SimpleGraph\n\n/-- The grid admits an induced embedding into a Cayley graph of `A`. -/\ndef squareGridHasCayleyEmbedding (r : ℕ) (A : Type) [AddCommGroup A] : Prop :=\n  ∃ S : Set A, 0 ∉ S ∧ (∀ s ∈ S, -s ∈ S) ∧\n    Nonempty ((pathGraph r).boxProd (pathGraph r) ↪g addCayley S)\n\n/-- Problem 6 asks whether `r * (r + 2)` is the least possible host order. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 3 ≤ r →\n    (∃ (A : Type) (group : AddCommGroup A) (_ : Finite A),\n      @squareGridHasCayleyEmbedding r A group ∧ Nat.card A = r * (r + 2)) ∧\n    (∀ (A : Type) [AddCommGroup A] [Finite A],\n      squareGridHasCayleyEmbedding r A → r * (r + 2) ≤ Nat.card A)\n",
+    "state": "preparing",
+    "target_digest": "561e9e9218591abda7872ed1c062427e49d7462d1a5a07ff14f0c00863cbcca0"
+  },
+  "target_id": "proposition"
+}
