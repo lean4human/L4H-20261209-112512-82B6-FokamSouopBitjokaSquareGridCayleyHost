@@ -24,6 +24,30 @@
           "value": "确定容纳方格图为诱导子图的阿贝尔凯莱图至少需要多少个顶点。原题所问的阶比方格图的顶点数恰好多 $2r$，且可由循环群达到。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes the r = 3 and r = 4 cases with respective minima 15 and 24. The general claim includes all sides r ≥ 5 and permits disconnected hosts.",
+        "correspondence": {
+          "conclusion": "The minimum host order is r(r+2) for each side r ≥ 3. There is a host of that order and every host has order at least that value.",
+          "correspondence": "The grid uses consecutive Fin r vertices in each coordinate. A relation embedding implements inducedness. The two conjuncts implement exact attainment and the lower bound with the same admissibility predicate.",
+          "definitions": "Use the Cartesian square of the r-vertex path, finite additive abelian Cayley graphs, and induced graph embeddings as in Definition 1.1 and Section 2.",
+          "hypotheses": "For every integer r ≥ 3, a host has finite abelian carrier A and a symmetric connection set S avoiding zero. An induced embedding of the grid must exist.",
+          "reviewer": "site-review-Cw2kkGP8UHKlCBdeKRMmfopindTqeCmzkuzWdeWl3Zw",
+          "scope": "This is all of Section 9, Problem 6 of the cited preprint. Its authors construct the upper bound and report r = 3 and r = 4. TrureTuring's pinned result also proves the general lower bound.",
+          "source_statement": "Fokam Souop and Bitjoka, arXiv:2611.38607v1, Section 9, Problem 6, printed and PDF page 16. https://arxiv.org/pdf/2611.38607v1#page=16"
+        },
+        "dependencies": "The frozen target uses the Mathlib simple graph modules Cayley, Hasse and Prod, along with Cardinal.Finite. The paper defines the minimum in Definition 1.1 and fixes host conventions in Section 2.",
+        "domains": "The side is a natural number at least three. The grid is on Fin r × Fin r. Host carriers carry an additive commutative group structure and are finite, with all allowed subsets of the carrier available as connection sets.",
+        "evidence": {
+          "audit_sha256": "a0b5148f7c9fe5210626d6a577399d329b0d9395752e89c3368d2487c5fa4112",
+          "owner_pull_request": 1,
+          "proposal_sha256": "585848e0c58042337d66d00ec7683225e778b36ae4d06d4d444264080587aa2b"
+        },
+        "nonvacuity": "Proposition 4.4 supplies the cyclic group of order r(r+2) and signed steps ±1 and ±(r+1) at each admissible side. Its induced embedding witnesses that the family of hosts is nonempty.",
+        "preparer": "site-publication-b1d069c225b261a08ccf2b3d226ab5bf3a4eeb54",
+        "reviewer": "site-review-Cw2kkGP8UHKlCBdeKRMmfopindTqeCmzkuzWdeWl3Zw",
+        "source_sha256": "ccb2f0f1ec8b774221e1e561ff82741964885fd5640af41c5c26a6c980415f9a",
+        "target_digest": "561e9e9218591abda7872ed1c062427e49d7462d1a5a07ff14f0c00863cbcca0"
+      },
       "source": {
         "authors": [
           "Rigobert Fokam Souop",
@@ -35,7 +59,7 @@
         "revision": "b1d069c225b261a08ccf2b3d226ab5bf3a4eeb54",
         "sha256": "ccb2f0f1ec8b774221e1e561ff82741964885fd5640af41c5c26a6c980415f9a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "561e9e9218591abda7872ed1c062427e49d7462d1a5a07ff14f0c00863cbcca0"
     }
   }
