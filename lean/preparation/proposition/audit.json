@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin r has values from 0 through r−1, so the path has endpoints and no wraparound. At r = 3 the grid has nine vertices.",
+      "clause": "grid",
+      "conclusion": "The embedded graph is the Cartesian square with exactly the horizontal and vertical grid edges.",
+      "definitions": "Mathlib pathGraph has carrier Fin r with adjacency given by consecutive values. In boxProd one coordinate is held fixed while the other follows path adjacency.",
+      "dependencies": "Mathlib's pathGraph_adj and boxProd_adj identify the vertex and edge conventions directly.",
+      "hypotheses": "The source and the Lean target use two copies of a path with r vertices. The outer hypothesis supplies r ≥ 3.",
+      "nonvacuity": "At every r ≥ 3 the vertices with coordinates (0,0) and (1,0) exist and share an edge.",
+      "quantifiers": "Each admissible natural number r supplies the same bound r on both vertex coordinates.",
+      "scope_and_credit": "The square grid and its coordinate labeling are the ones used by Fokam Souop and Bitjoka in Proposition 4.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target allows disconnected hosts and permits the trivial group as an input to the lower-bound implication. The trivial group cannot host the grid.",
+      "clause": "finite-abelian-host",
+      "conclusion": "The family being minimized in Definition 1.1 is the family of orders of exactly these admissible hosts.",
+      "definitions": "The Lean instances give an additive commutative group structure and a finite carrier. Nat.card counts the elements of that carrier.",
+      "dependencies": "Finite and Nat.card from Mathlib express finiteness and order. The source domain is Definition 1.1 together with Section 2.",
+      "hypotheses": "The only group-side assumptions are finiteness and additive commutativity. The induced embedding supplies the additional premise for the bound.",
+      "nonvacuity": "The cyclic group of positive order r(r+2) supplied in Proposition 4.4 is a member of the quantified family.",
+      "quantifiers": "The lower bound ranges over every finite additive commutative group, with the connection set chosen within that group.",
+      "scope_and_credit": "Section 2 of the paper permits all finite abelian groups and disconnected Cayley graphs. The cyclic construction is one witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty connection set satisfies these set conditions and gives an edgeless graph. For r ≥ 3 it fails to host the grid because the grid has an edge.",
+      "clause": "connection-set",
+      "conclusion": "The witness simultaneously supplies a permissible connection set and an induced graph embedding for that set.",
+      "definitions": "Closure under negation yields S = −S since negation is involutive. The first conjunct excludes the group identity.",
+      "dependencies": "The predicate uses Lean sets and additive inverse in the specified group. It passes the same set to Mathlib addCayley.",
+      "hypotheses": "The chosen set satisfies the same zero-free and symmetry conditions as Section 2 of the paper.",
+      "nonvacuity": "In the cyclic witness the signed generators 1 and r+1 and their negatives form a permissible set for every r ≥ 3.",
+      "quantifiers": "For each host, the embedding predicate existentially chooses a subset S of that group's carrier.",
+      "scope_and_credit": "The connection set convention is from Section 2. Proposition 4.4 supplies one particular symmetric set for attainment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = y both simple-graph adjacency and membership of the zero difference in S are false.",
+      "clause": "cayley-adjacency",
+      "conclusion": "Host adjacency is equivalent to membership of x−y in S for distinct x and y.",
+      "definitions": "Mathlib addCayley uses distinctness and the difference in either orientation. Negation closure makes the two orientations equivalent.",
+      "dependencies": "Mathlib addCayley_adj expresses adjacency by the two signed differences and the distinctness condition.",
+      "hypotheses": "The group is written additively and the same connection set is symmetric and zero-free.",
+      "nonvacuity": "In the cyclic construction labels of horizontal neighbours differ by ±1, which belongs to S.",
+      "quantifiers": "The adjacency equivalence holds for every pair of distinct elements of the chosen host group.",
+      "scope_and_credit": "The adjacency convention is the one stated in Section 2 of Fokam Souop and Bitjoka's paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct grid vertices have distinct images. Diagonal pairs and other nonedges remain nonedges in the image.",
+      "clause": "induced-embedding",
+      "conclusion": "The image has precisely the edges of the grid, since the embedding preserves edges and reflects host adjacency.",
+      "definitions": "The notation ↪g gives an injective function whose relation equivalence transports adjacency in both directions.",
+      "dependencies": "Mathlib SimpleGraph.Embedding and its map_rel_iff property express the injection and the adjacency equivalence.",
+      "hypotheses": "The embedding uses the grid and the specific Cayley graph built from the chosen admissible connection set.",
+      "nonvacuity": "Proposition 4.4 constructs an induced embedding by bounding label differences and testing both signed steps.",
+      "quantifiers": "For each chosen host and connection set, there must exist a single graph embedding valid on every grid vertex and pair.",
+      "scope_and_credit": "The source definition of an induced embedding is Definition 1.1 on page 1 of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes r = 3 and r = 4. The source reports their exact values and leaves every r ≥ 5 open.",
+      "clause": "side-range",
+      "conclusion": "Each admissible value of r must satisfy both proof obligations for its own order r(r+2).",
+      "definitions": "A natural number with 3 ≤ r represents exactly an integer in the source range and counts vertices along each side.",
+      "dependencies": "The range is expressed by Lean's usual natural-number order. Problem 6 states the threshold on page 16.",
+      "hypotheses": "The only assumption on side length is 3 ≤ r, matching the question's stated domain.",
+      "nonvacuity": "At r = 3 the target asserts an attained minimum of fifteen for the nine-vertex square grid.",
+      "quantifiers": "The universal binder applies to every side length at least three and governs both the attainment and lower-bound clauses.",
+      "scope_and_credit": "The full range follows Fokam Souop and Bitjoka's wording. The later TrureTuring theorem covers the previously open sides.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first two required orders are 15 and 24. The cyclic witness is defined for both and every larger admissible side.",
+      "clause": "attainment",
+      "conclusion": "This conjunct requires an actual host whose order is exactly r(r+2), so the candidate least order is attained.",
+      "definitions": "The embedding predicate supplies an admissible Cayley graph on A. Nat.card A is the order of the host group.",
+      "dependencies": "Proposition 4.4 supplies the cyclic construction. Mathlib Nat.card measures the order appearing in the frozen target.",
+      "hypotheses": "The witness must carry both an additive commutative group structure and finiteness, and its Cayley graph must contain the grid induced.",
+      "nonvacuity": "The paper constructs ZMod (r(r+2)) using the vertex labels i+(r+1)j and the four signed steps.",
+      "quantifiers": "For every r ≥ 3 the existential group and its connection set may depend on r.",
+      "scope_and_credit": "Cyclic attainment is due to Fokam Souop and Bitjoka. The pinned TrureTuring result formalizes that witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound applies to sides 3 and 4 as well as all r ≥ 5, and includes hosts with any admissible degree.",
+      "clause": "minimality",
+      "conclusion": "The inequality places r(r+2) at or below the order of every admissible host. Together with attainment it gives the stated minimum.",
+      "definitions": "The implication ranges over host carriers, with the permissible connection set and induced embedding packaged in squareGridHasCayleyEmbedding.",
+      "dependencies": "The source minimum uses all finite abelian hosts. The pinned result supplies the bound, with hostOrder r defined as r*(r+2).",
+      "hypotheses": "The implication assumes exactly a host in the sense of Definition 1.1 and Section 2 on the given carrier.",
+      "nonvacuity": "The cyclic witness satisfies the premise and achieves equality, so the universal bound is tested on an actual host for each r.",
+      "quantifiers": "After fixing r ≥ 3, the bound applies to every finite additive abelian group that admits any permissible induced embedding.",
+      "scope_and_credit": "Fokam Souop and Bitjoka report the first two exact orders and leave r ≥ 5 open in v1. TrureTuring supplies the unrestricted lower bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "585848e0c58042337d66d00ec7683225e778b36ae4d06d4d444264080587aa2b",
+  "repository": "lean4human/L4H-20261209-112512-82B6-FokamSouopBitjokaSquareGridCayleyHost",
+  "reviewer_operation": "site-review-Cw2kkGP8UHKlCBdeKRMmfopindTqeCmzkuzWdeWl3Zw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 6 asks for the minimum defined in Definition 1.1 over all finite abelian host groups and admissible connection sets. The frozen README and Lean address the same square grid, inducedness, group domain and connection-set conventions of Section 2. For each r ≥ 3 the existence conjunct exhibits an admissible host of order r(r+2), and the universal conjunct gives a lower bound of that order on every admissible host. These two conditions are equivalent to the complete asserted minimum equality. Proposition 4.4 supplies cyclic attainment and the authors report the values for sides three and four by computation. The paper leaves r ≥ 5 open. The later pinned TrureTuring result gives both conjuncts over the full range.",
+  "source_digest": "ccb2f0f1ec8b774221e1e561ff82741964885fd5640af41c5c26a6c980415f9a",
+  "target_id": "proposition"
+}
